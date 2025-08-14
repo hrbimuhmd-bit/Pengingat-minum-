@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+
+<html lang="id">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Minum Yuk! - Aplikasi Pengingat Minum Air Mineral</title>
+
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+    <div class="container">
+
+        <header>
+
+            <h1>Minum Yuk! 💧</h1>
+
+            <p class="tagline">Aplikasi Pengingat Minum Air Mineral untuk Hidrasi Optimal</p>
+
+        </header>
+
+        
+
+        <div class="main-content">
+
+            <div class="card">
+
+                <div class="progress-container">
+
+                    <div class="progress-circle">
+
+                        <svg viewBox="0 0 100 100">
+
+                            <circle class="progress-bg" cx="50" cy="50" r="45"></circle>
+
+                            <circle class="progress-bar" cx="50" cy="50" r="45" stroke-dasharray="283" stroke-dashoffset="141.5"></circle>
+
+                        </svg>
+
+                        <div class="progress-text">50%</div>
+
+                    </div>
+
+                    <div class="progress-label">Target Hidrasi Hari Ini</div>
+
+                </div>
+
+                
+
+                <div class="stats">
+
+                    <div class="stat-box">
+
+                        <div class="stat-value">1.5L</div>
+
+                        <div class="stat-label">Tercapai</div>
+
+                    </div>
+
+                    <div class="stat-box">
+
+                        <div class="stat-value">3L</div>
+
+                        <div class="stat-label">Target</div>
+
+                    </div>
+
+                    <div class="stat-box">
+
+                        <div class="stat-value">5</div>
+
+                        <div class="stat-label">Gelas</div>
+
+                    </div>
+
+                </div>
+
+                
+
+                <form class="water-intake-form" id="intakeForm">
+
+                    <div class="form-group">
+
+                        <label for="amount">Jumlah Air (ml)</label>
+
+                        <input type="number" id="amount" min="50" max="1000" step="50" value="250" required>
+
+                    </div>
+
+                    
+
+                    <div class="form-group">
+
+                        <label for="time">Waktu Minum</label>
+
+                        <input type="time" id="time" required>
+
+                    </div>
+
+                    
+
+                    <div class="form-group">
+
+                        <label for="note">Catatan (opsional)</label>
+
+                        <input type="text" id="note" placeholder="Misal: Sebelum makan siang">
+
+                    </div>
+
+                    
+
+                    <button type="submit" class="btn-add">
+
+                        <span>+</span> Tambah Minuman
+
+                    </button>
+
+                    <button type="button" class="btn-reset" id="resetBtn">
+
+                        <span>🔄</span> Reset Hari Ini
+
+                    </button>
+
+                </form>
+
+            </div>
+
+            
+
+            <div class="card">
+
+                <div class="history">
+
+                    <h3>
+
+                        <span>📋</span> Riwayat Minum Hari Ini
+
+                    </h3>
+
+                    <ul class="history-list" id="historyList">
+
+                        <!-- Riwayat akan diisi oleh JavaScript -->
+
+                    </ul>
+
+                </div>
+
+                
+
+                <div class="reminder-settings">
+
+                    <h3>
+
+                        <span>⏰</span> Pengaturan Pengingat
+
+                    </h3>
+
+                    
+
+                    <div class="toggle-label">
+
+                        <span>Aktifkan Pengingat</span>
+
+                        <label class="toggle-switch">
+
+                            <input type="checkbox" id="reminderToggle" checked>
+
+                            <span class="slider"></span>
+
+                        </label>
+
+                    </div>
+
+                    
+
+                    <div class="form-group">
+
+                        <label for="reminder-interval">Interval Pengingat (menit)</label>
+
+                        <select id="reminder-interval">
+
+                            <option value="30">30 menit</option>
+
+                            <option value="60" selected>60 menit</option>
+
+                            <option value="90">90 menit</option>
+
+                            <option value="120">120 menit</option>
+
+                        </select>
+
+                    </div>
+
+                    
+
+                    <div class="form-group">
+
+                        <label for="reminder-start">Mulai dari</label>
+
+                        <input type="time" id="reminder-start" value="08:00">
+
+                    </div>
+
+                    
+
+                    <div class="form-group">
+
+                        <label for="reminder-end">Sampai</label>
+
+                        <input type="time" id="reminder-end" value="20:00">
+
+                    </div>
+
+                    
+
+                    <div class="notification-sound">
+
+                        <input type="checkbox" id="sound" checked>
+
+                        <label for="sound">Aktifkan suara notifikasi</label>
+
+                    </div>
+
+                    
+
+                    <button type="button" id="saveSettingsBtn" style="margin-top: 15px;">
+
+                        <span>💾</span> Simpan Pengaturan
+
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        
+
+        <div class="tips-card">
+
+            <h3>
+
+                <span>💡</span> Tips Hidrasi Sehat
+
+            </h3>
+
+            <ul class="tips-list">
+
+                <li>Minum segelas air setelah bangun tidur untuk memulai metabolisme</li>
+
+                <li>Minum sebelum merasa haus - haus adalah tanda awal dehidrasi</li>
+
+                <li>Bawa botol minum kemanapun Anda pergi</li>
+
+                <li>Konsumsi lebih banyak air saat cuaca panas atau setelah berolahraga</li>
+
+                <li>Perbanyak makan buah dan sayur yang kaya air seperti semangka dan timun</li>
+
+                <li>Minum air putih lebih baik daripada minuman manis atau berkafein</li>
+
+                <li>Perhatikan warna urine - idealnya berwarna kuning pucat</li>
+
+            </ul>
+
+        </div>
+
+        
+
+        <footer>
+
+            <p>© 2023 Minum Yuk! - Tetap terhidrasi untuk kesehatan yang lebih baik</p>
+
+            <p class="version">Versi 1.0.0 | Dibuat dengan ❤️ untuk kesehatan Anda</p>
+
+            <p class="credit">Dikembangkan oleh: Muhammad Harbi</p>
+
+        </footer>
+
+    </div>
+
+    
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
